@@ -1,4 +1,5 @@
 import { Tilt } from "../Pointer";
+import { AppStore, GooglePlay } from "../StoreLogos";
 import { Facts, Heading } from "../Text";
 import { Typed } from "../Typed";
 
@@ -19,7 +20,8 @@ export function Arcash() {
           <Heading>ARcash</Heading>
           <p className="lead">An expense tracker for your phone. Type what you spent, or hold the add button and say <Typed phrases={SPOKEN} /></p>
           <div className="stores">
-            {["Google Play", "App Store"].map((name) => <div key={name} className="store"><span>Coming soon on</span><strong>{name}</strong></div>)}
+            <div className="store"><GooglePlay /><p><span>Coming soon on</span><strong>Google Play</strong></p></div>
+            <div className="store"><AppStore /><p><span>Coming soon on</span><strong>App Store</strong></p></div>
           </div>
         </div>
         <div role="group" aria-label="Screens from ARcash" tabIndex={0} className="phones" data-reveal="">
