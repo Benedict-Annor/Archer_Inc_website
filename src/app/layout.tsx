@@ -10,7 +10,7 @@ const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", preload
 
 const title = "Archer Incorporated, software studio in Kumasi, Ghana";
 const description =
-  "Archer Incorporated builds software for shops, schools and pockets: ARcash, Archer POS, Hills Educational Consult, LBC Teens, Lotnis and more.";
+  "A software studio in Kumasi, Ghana. Point us at the problem and we build the software that solves it: ARcash, Archer POS, Hills Educational Consult, LBC Teens, Lotnis and more.";
 
 export const metadata: Metadata = {
   title,

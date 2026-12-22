@@ -53,6 +53,7 @@ section, #projects { scroll-margin-top: 0; }
 .lockup-inc { font-size: 9px; font-weight: 500; letter-spacing: 0.48em; }
 
 /* ---------- Hero ---------- */
+/* The work comes first: pictures, then the headline, then the list of names. */
 .hero { background: #fff; }
 .header { padding-block: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; }
 .home-link { margin-right: auto; min-height: 52px; display: inline-flex; align-items: center; text-decoration: none; }
@@ -61,24 +62,55 @@ section, #projects { scroll-margin-top: 0; }
 .header nav a:not(.nav-button):hover { background-size: 100% 3px; }
 .header nav .nav-button { padding-inline: 20px; border-radius: 10px; background: var(--navy); color: #fff; transition: background 0.25s; }
 .header nav .nav-button:hover { background: #17304a; }
-.hero-words { padding-top: clamp(28px, 3.6cqi, 52px); }
-h1 { font-family: var(--display); font-size: clamp(38px, 6cqi, 86px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
-.hero-lead { margin-top: 22px; max-width: 620px; }
+.hero-words { padding-block: clamp(20px, 2.2cqi, 32px) clamp(30px, 3.2cqi, 46px); }
+/* On one line the headline is 12.4 times as wide as its letters are tall, so this fills the page from edge to edge. */
+h1 { font-family: var(--display); font-size: calc(min(1280px, 100cqi - 40px) / 12.6); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+.hero-foot { margin-top: clamp(16px, 1.7cqi, 24px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 48px; }
+.hero-foot .lead { flex: 0 1 660px; }
+.hero-button { min-height: 58px; padding-inline: 30px; display: inline-flex; align-items: center; border-radius: 12px; background: var(--emerald); color: var(--navy); font-size: 18px; font-weight: 600; text-decoration: none; transition: background 0.25s; }
+.hero-button:hover { background: #2fe3a1; }
+
+/* The last word of the headline. The other words are drawn by CSS, so the sentence itself always reads the same. */
+.swap { display: inline-grid; }
+.swap > * { grid-area: 1 / 1; font-style: normal; }
+.swap i::before { content: attr(data-word); }
+.swap i:not([data-on]), .swap[data-swapped] > span { visibility: hidden; }
 
 /* The slices lean at the angle of the A's leg. */
-.slices-clip { margin-top: clamp(30px, 3.2cqi, 46px); overflow: hidden; --h: clamp(170px, 34cqi, 500px); }
+.slices-clip { margin-top: 6px; overflow: hidden; --h: clamp(170px, 34cqi, 500px); }
+/* On a short laptop screen the pictures give up some height, so the headline still shows without scrolling. */
+@media (min-width: 820px) { .slices-clip { --h: clamp(240px, min(34cqi, 52svh), 500px); } }
 .slices { margin-inline: calc(var(--h) * -0.29); display: flex; flex-wrap: wrap; gap: 8px; }
 .slice { flex: 1 1 150px; min-width: 0; height: var(--h); position: relative; overflow: hidden; transform: skewX(-30deg); }
 /* Three to a row, then two. The pictures in Slices.tsx change at the same widths, and the height keeps step so they always fit. */
 @media (max-width: 819px) { .slice { flex-basis: 32cqi; } }
 @media (max-width: 519px) { .slices-clip { --h: 43.6cqi; } .slice { flex-basis: 40%; } }
+@media (max-width: 519px) {
+  h1 { font-size: 12.2cqi; }
+  .hero .lockup { gap: 7px; }
+  .hero .mark { width: 42px; height: 42px; }
+  .hero .lockup-name { font-size: 20px; }
+  .hero .lockup-inc { font-size: 7px; }
+  .header { padding-block: 10px; flex-wrap: nowrap; column-gap: 12px; }
+  .header nav { gap: 16px; }
+  .header nav .nav-button { padding-inline: 16px; }
+  /* The projects are the next thing on the page here, so the link to them only takes up room. */
+  .header nav a:first-child { display: none; }
+}
+@media (max-width: 359px) {
+  .hero .mark { width: 36px; height: 36px; }
+  .hero .lockup-name { font-size: 17px; }
+  .hero .lockup-inc { font-size: 6px; }
+  .header nav { gap: 10px; font-size: 15px; }
+  .header nav .nav-button { padding-inline: 12px; }
+}
 .slice:focus-visible { outline: 5px solid var(--green); outline-offset: -5px; border-radius: 0; }
 .slice-drop { position: absolute; inset: 0; overflow: hidden; }
 .slice img { position: absolute; top: 0; left: calc(var(--h) * -0.29); width: calc(100% + var(--h) * 0.58); max-width: none; height: 100%; object-fit: cover; transform: skewX(30deg); }
 /* These pictures are composed from the top down for the shape of their slice. The page edge cuts the first one to a triangle. */
 .slice[data-composed] img { object-position: 50% 0; }
 .slice:first-child img { object-position: 100% 0; }
-.index { padding-block: 26px clamp(48px, 5.6cqi, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px 24px; }
+.index { padding-block: 0 clamp(44px, 4.6cqi, 68px); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px 24px; }
 .index a { min-height: 44px; display: block; position: relative; color: inherit; text-decoration: none; }
 .index-name { display: block; font-family: var(--display); font-size: 17px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 700; }
 .index-note { display: block; padding-top: 3px; font-size: 15px; color: #46535f; }
@@ -250,10 +282,14 @@ h1 { font-family: var(--display); font-size: clamp(38px, 6cqi, 86px); line-heigh
 
   /* Hero: waits for the splash to part, then the slices drop in along their own slant. */
   [data-motion]:not([data-splash="play"]) h1 .rise > span { animation: rise-in 1s var(--out) calc(0.35s + var(--i) * 0.08s) backwards; }
-  [data-motion]:not([data-splash="play"]) .hero-lead { animation: fade-up 0.9s var(--out) 0.8s backwards; }
+  [data-motion]:not([data-splash="play"]) .hero-foot { animation: fade-up 0.9s var(--out) 0.8s backwards; }
   [data-motion]:not([data-splash="play"]) .slice-drop { animation: drop 1.1s var(--out) calc(0.45s + var(--i) * 0.08s) backwards; }
   [data-motion]:not([data-splash="play"]) .slice:nth-child(even) .slice-drop { animation-name: lift; }
   [data-motion]:not([data-splash="play"]) .index a { animation: fade-up 0.8s var(--out) calc(0.9s + var(--i) * 0.06s) backwards; }
+  [data-motion] .swap > * { transition: transform 0.55s var(--out), visibility 0s 0.55s; }
+  [data-motion] .swap i:not([data-on]) { transform: translateY(120%); }
+  [data-motion] .swap[data-swapped] > span { transform: translateY(-120%); }
+  [data-motion] .swap i[data-on], [data-motion] .swap:not([data-swapped]) > span { transition-delay: 0s; }
   [data-motion] .slice { transition: flex-grow 0.7s var(--out); }
   [data-motion] .slice img { transition: scale 0.9s var(--out); }
   [data-motion] .index a::before { content: ""; position: absolute; top: -12px; left: 0; width: 100%; height: 4px; background: var(--green); transform: skewX(-30deg) scaleX(0); transform-origin: left; transition: transform 0.45s var(--out); }

@@ -1,6 +1,5 @@
 import { Lockup } from "../Logo";
-import { Slices } from "../Slices";
-import { Rise } from "../Text";
+import { Showcase } from "../Showcase";
 
 export function Hero() {
   return (
@@ -13,11 +12,7 @@ export function Hero() {
           <a href="#contact" className="nav-button">Contact</a>
         </nav>
       </header>
-      <div className="wrap hero-words">
-        <h1><Rise text="Software for shops, schools and pockets." /></h1>
-        <p className="lead hero-lead">Archer Incorporated is a software studio in Kumasi, Ghana. This is what we have built.</p>
-      </div>
-      <Slices />
+      <Showcase />
     </div>
   );
 }
