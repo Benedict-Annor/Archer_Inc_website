@@ -7,6 +7,7 @@ import { Lbc } from "@/components/sections/Lbc";
 import { Lotnis } from "@/components/sections/Lotnis";
 import { Pos } from "@/components/sections/Pos";
 import { Studio } from "@/components/sections/Studio";
+import { Bar } from "@/components/Bar";
 import { Motion } from "@/components/Motion";
 import { Splash } from "@/components/Splash";
 
@@ -14,6 +15,7 @@ export default function Page() {
   return (
     <>
       <Splash />
+      <Bar />
       <div id="top" className="page">
         <Hero />
         <main>

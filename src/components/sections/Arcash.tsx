@@ -21,13 +21,6 @@ export function Arcash() {
           <div className="stores">
             {["Google Play", "App Store"].map((name) => <div key={name} className="store"><span>Coming soon on</span><strong>{name}</strong></div>)}
           </div>
-          <Facts
-            className="facts-stack"
-            items={[
-              ["Budgets for any stretch of time", "A day, a month or one trip, for everything or a single category."],
-              ["See where the money went", "Compare this month with the last one, day for day."],
-            ]}
-          />
         </div>
         <div role="group" aria-label="Screens from ARcash" tabIndex={0} className="phones" data-reveal="">
           {SCREENS.map((s, i) => (
@@ -38,6 +31,12 @@ export function Arcash() {
             </div>
           ))}
         </div>
+        <Facts
+          items={[
+            ["Budgets for any stretch of time", "A day, a month or one trip, for everything or a single category."],
+            ["See where the money went", "Compare this month with the last one, day for day."],
+          ]}
+        />
       </div>
     </section>
   );

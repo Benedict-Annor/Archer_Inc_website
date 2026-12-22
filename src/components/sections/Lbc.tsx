@@ -14,14 +14,6 @@ export function Lbc() {
           </div>
           <Heading>LBC Teens</Heading>
           <p className="lead">The Sunday register. Leaders tap who came, on their own phones, at the door.</p>
-          <Facts
-            className="facts-stack"
-            items={[
-              ["Works without internet", "Marks stay on the phone and send when the connection is back."],
-              ["One text for each family", "Choose a group and see the cost before anything is sent."],
-              ["Nobody slips away", "Anyone who misses three Sundays goes on a list to call."],
-            ]}
-          />
         </div>
         <div className="lbc-pictures" data-reveal="">
           <img src="/img/lbc-overview.webp" alt="LBC Teens overview: today’s register, attendance for the last 12 Sundays and who needs attention" width={1920} height={1040} loading="lazy" className="lbc-overview" />
@@ -33,6 +25,13 @@ export function Lbc() {
             </div>
           </div>
         </div>
+        <Facts
+          items={[
+            ["Works without internet", "Marks stay on the phone and send when the connection is back."],
+            ["One text for each family", "Choose a group and see the cost before anything is sent."],
+            ["Nobody slips away", "Anyone who misses three Sundays goes on a list to call."],
+          ]}
+        />
       </div>
     </section>
   );
