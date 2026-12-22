@@ -1,0 +1,153 @@
+/* The till keeps the look of Archer POS itself. */
+.till-box { container-type: inline-size; }
+.till { display: flex; flex-wrap: wrap; align-items: stretch; border-radius: 16px; overflow: hidden; background: #f7fafc; color: #181c1e; font-family: var(--font-dm-sans), system-ui, sans-serif; font-size: 14px; line-height: 1.35; box-shadow: 0 36px 70px -30px rgba(10, 20, 40, 0.55); }
+.till button { cursor: pointer; }
+
+.till-side { display: none; width: 196px; padding: 22px 14px; background: #002045; color: #d6e3ff; font-weight: 500; }
+@container (min-width: 1100px) { .till-side { display: block; } }
+.till-brand { padding-inline: 8px; display: flex; align-items: center; gap: 9px; color: #fff; font-size: 17px; font-weight: 700; }
+.till-user { padding: 8px 8px 22px; font-size: 12px; }
+.till-menu { margin-bottom: 4px; padding: 9px 12px; display: flex; align-items: center; gap: 12px; border-radius: 12px; }
+.till-menu[data-on] { background: #d6e3ff; color: #002045; }
+.till-menu span { flex: 1; }
+.till-menu b { min-width: 20px; padding-inline: 6px; border-radius: 999px; background: #ba1a1a; color: #fff; font-size: 11px; line-height: 20px; text-align: center; }
+
+.till-shop { flex: 999 1 min(400px, 100%); min-width: 0; display: flex; flex-direction: column; }
+.till-top { padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #fff; border-bottom: 1px solid #e5e9eb; }
+.till-find { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.till-find label { flex: 1 1 220px; min-width: 0; max-width: 440px; height: 44px; padding-inline: 14px; display: flex; align-items: center; gap: 9px; border-radius: 12px; background: #f1f4f6; color: #5f636b; }
+.till-find label:focus-within { outline: 3px solid #2f6fed; }
+.till-find input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: #181c1e; font-size: 16px; }
+.till-scanner { height: 34px; padding-inline: 12px; display: flex; align-items: center; gap: 7px; border-radius: 12px; background: #9ff5c1; color: #00522f; font-size: 12px; font-weight: 700; }
+.till-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+.till-cats button { min-height: 44px; padding-inline: 14px; border: 0; border-radius: 8px; background: #f1f4f6; color: #43474e; font-size: 13px; font-weight: 600; transition: background 0.2s, color 0.2s; }
+.till-cats button[aria-pressed="true"] { background: #002045; color: #fff; }
+
+.till-grid { flex: 1; padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr)); gap: 12px; align-content: start; }
+.till-none { grid-column: 1 / -1; padding-block: 40px; text-align: center; color: #43474e; }
+.till-product { padding: 0 0 12px; display: flex; flex-direction: column; border: 2px solid #e5e9eb; border-radius: 12px; overflow: hidden; background: #fff; text-align: left; transition: border-color 0.2s, transform 0.25s var(--out); }
+.till-product:hover { border-color: #9db3cf; }
+.till-product:active { transform: scale(0.96); }
+.till-product[data-on] { border-color: #002045; }
+.till-art { width: 100%; height: 108px; margin-bottom: 8px; position: relative; display: flex; align-items: center; justify-content: center; background: #f1f4f6; }
+.till-art svg { width: 120px; height: 90px; transition: transform 0.4s var(--out); }
+.till-product:hover .till-art svg { transform: translateY(-4px) rotate(-3deg) scale(1.06); }
+.till-count { position: absolute; top: 8px; right: 8px; min-width: 26px; height: 26px; padding-inline: 7px; border-radius: 13px; background: #002045; color: #fff; font-size: 13px; font-weight: 700; line-height: 26px; text-align: center; }
+.till-name, .till-cat, .till-price { padding-inline: 12px; }
+.till-name { font-weight: 600; }
+.till-cat { padding-top: 2px; font-size: 12px; color: #5f636b; }
+.till-price { padding-top: 7px; font-size: 15px; font-weight: 800; color: #002045; }
+
+.till-order { flex: 1 1 min(330px, 100%); min-width: 0; min-height: 540px; position: relative; display: flex; flex-direction: column; background: #fff; border-left: 1px solid #e5e9eb; }
+.till-order-top { min-height: 58px; padding: 0 8px 0 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e5e9eb; font-size: 16px; font-weight: 700; }
+.till-order-top button { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: #5f636b; }
+.till-order-top button:hover { background: #f1f4f6; }
+.till-lines { flex: 1 0 252px; height: 252px; padding: 12px 14px; overflow-y: auto; background: #f7fafc; }
+.till-empty { padding-top: 72px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.till-empty strong { font-size: 15px; font-weight: 600; }
+.till-empty span { color: #5f636b; }
+.till-line { margin-bottom: 8px; padding: 12px 14px; border: 1px solid #e5e9eb; border-radius: 12px; background: #fff; }
+.till-line-top { display: flex; justify-content: space-between; gap: 8px; }
+.till-line strong { display: block; font-weight: 600; }
+.till-line small { display: block; padding-top: 2px; font-size: 12px; color: #5f636b; }
+.till-line b { font-weight: 800; color: #002045; }
+.till-line-bottom { padding-top: 8px; display: flex; align-items: center; justify-content: space-between; }
+.till-line-bottom > div { padding: 2px; display: flex; align-items: center; border-radius: 8px; background: #f1f4f6; }
+.till-line-bottom > div span { min-width: 28px; text-align: center; font-weight: 700; }
+.till-line-bottom button { min-width: 40px; min-height: 40px; padding: 0 4px; border: 0; border-radius: 6px; background: transparent; color: #002045; font-size: 17px; font-weight: 700; }
+.till-line-bottom > button { font-size: 13px; font-weight: 500; color: #5f636b; }
+.till-pay { padding: 14px 18px 18px; border-top: 1px solid #e5e9eb; }
+.till-sub, .till-total { display: flex; justify-content: space-between; }
+.till-sub { color: #43474e; }
+.till-total { margin-top: 8px; padding-top: 6px; align-items: baseline; border-top: 1px solid #f1f4f6; font-weight: 700; }
+.till-total strong { font-size: 30px; line-height: 1.15; font-weight: 900; color: #002045; }
+.till-total .roll-row { line-height: 1.2; }
+.till-total .roll-digit, .till-total .roll-strip > span { height: 1.2em; }
+.till-methods { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.till-methods button { min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid #f1f4f6; border-radius: 12px; background: #f1f4f6; color: #43474e; font-size: 12px; font-weight: 700; transition: background 0.2s, border-color 0.2s; }
+.till-methods button[aria-pressed="true"] { border-color: #002045; background: #d6e3ff; color: #002045; }
+.till-main-button { min-height: 50px; padding-inline: 26px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; background: #002045; color: #fff; font-size: 15px; font-weight: 700; transition: background 0.2s; }
+.till-main-button:hover { background: #0b3666; }
+.till-main-button svg { transition: transform 0.3s var(--out); }
+.till-main-button:hover svg { transform: translateX(5px); }
+.till-charge { margin-top: 12px; width: 100%; }
+.till-charge:disabled { opacity: 0.4; cursor: default; background: #002045; }
+.till-paid { flex: 1; padding: 32px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+.till-tick { width: 72px; height: 72px; margin-bottom: 14px; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #9ff5c1; color: #0a6c44; }
+.till-tick i { display: none; }
+.till-paid strong { font-size: 21px; font-weight: 800; }
+.till-paid > span:not(.till-tick) { font-size: 15px; color: #43474e; }
+.till-paid .till-main-button { margin-top: 18px; }
+
+/* The till stays short and wide on every screen. No room for the menu: four products to a row beside the order. */
+@container (max-width: 1099px) { .till-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Tablets: smaller products, still beside the order. Eight products need no search box. */
+@container (max-width: 899px) {
+  .till { flex-wrap: nowrap; }
+  .till-find, .till-sub, .till-line small, .till-line-bottom > button { display: none; }
+  .till-shop { flex: 1 1 0; }
+  .till-top { padding: 8px 12px; }
+  .till-cats { flex-wrap: nowrap; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .till-cats button { flex: none; padding-inline: 10px; }
+  .till-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px; }
+  .till-product { padding-bottom: 8px; }
+  .till-art { height: 62px; margin-bottom: 6px; }
+  .till-art svg { width: 76px; height: 57px; }
+  .till-count { top: 5px; right: 5px; min-width: 22px; height: 22px; padding-inline: 5px; font-size: 12px; line-height: 22px; }
+  .till-name, .till-price { padding-inline: 9px; }
+  .till-name { font-size: 13px; line-height: 1.25; }
+  .till-cat { display: none; }
+  .till-price { margin-top: auto; padding-top: 3px; font-size: 14px; }
+  .till-order { flex: 0 0 clamp(236px, 40cqi, 320px); min-height: 488px; }
+  .till-order-top { min-height: 48px; padding-left: 14px; font-size: 15px; }
+  .till-lines { flex: 1 1 0; height: auto; min-height: 176px; padding: 10px; }
+  .till-line { margin-bottom: 6px; padding: 8px 10px; }
+  .till-line-bottom { padding-top: 4px; }
+  .till-line-bottom > div { padding: 0; }
+  .till-pay { padding: 4px 12px 12px; }
+  .till-total { margin-top: 0; border-top: 0; }
+  .till-total strong { font-size: 26px; }
+  .till-methods { margin-top: 6px; }
+  .till-methods button { min-height: 50px; gap: 2px; }
+  .till-main-button { min-height: 46px; }
+  .till-charge { margin-top: 8px; }
+}
+
+/* Phones: one row of products to swipe, with the order under it. */
+@container (max-width: 559px) {
+  .till { flex-direction: column; }
+  .till-shop, .till-order { flex: none; width: 100%; }
+  .till-cats button { flex: 1 0 auto; padding-inline: 8px; font-size: 12px; }
+  .till-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: max(92px, (100cqi - 40px) / 3.4); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 12px; scrollbar-width: thin; }
+  .till-product { scroll-snap-align: start; }
+  .till-none { width: calc(100cqi - 24px); padding-block: 24px; }
+  .till-order { min-height: 330px; border-left: 0; border-top: 1px solid #e5e9eb; }
+  .till-order-top { min-height: 44px; }
+  .till-lines { flex: none; height: 122px; min-height: 0; padding-block: 8px; }
+  .till-empty { padding-top: 32px; }
+  .till-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 10px; }
+  .till-line:last-child { margin-bottom: 0; }
+  .till-line-top { flex: 1; align-items: center; }
+  .till-line-bottom { order: 1; padding-top: 0; }
+  .till-paid { padding-block: 20px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion] .till-count { animation: pop 0.45s var(--out); }
+  [data-motion] .till-line { animation: line-in 0.5s var(--out); }
+  [data-motion] .till-tick { animation: pop 0.6s var(--out); }
+  [data-motion] .till-tick path { stroke-dasharray: 1; animation: draw 0.45s ease-out 0.2s backwards; }
+  /* Slanted scraps in the brand colours, thrown out from the tick. */
+  [data-motion] .till-tick i { display: block; position: absolute; left: 50%; top: 50%; width: 7px; height: 16px; background: var(--emerald); opacity: 0; --a: calc(var(--i) * 22.5deg); animation: scrap 1s var(--out) 0.15s; }
+  [data-motion] .till-tick i:nth-child(3n) { background: #002045; }
+  [data-motion] .till-tick i:nth-child(3n + 1) { background: #f2b632; }
+}
+@keyframes pop { from { transform: scale(0); } 55% { transform: scale(1.18); } }
+@keyframes line-in { from { opacity: 0; transform: translateX(36px); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes scrap {
+  from { opacity: 1; transform: rotate(var(--a)) translateY(-20px) skewY(-30deg) scale(1); }
+  65% { opacity: 1; }
+  to { opacity: 0; transform: rotate(var(--a)) translateY(-120px) skewY(-30deg) rotate(140deg) scale(0.5); }
+}

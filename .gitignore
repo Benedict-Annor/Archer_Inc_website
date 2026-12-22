@@ -1,0 +1,16 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.vercel/
+
+# Working files that stay on this computer
+/old-design-backup/
+/Archer_Incorporated_Brand_Assets/
+/Archer_Incorporated_Brand_Assets.zip
+/Archer Inc Team photo *.png
+/Archer inc brand images.png
+/archer_i*.png
+/archer_i*.svg
+.claude/
